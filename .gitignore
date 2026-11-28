@@ -14,3 +14,6 @@ cub3D
 # Debug
 *.dSYM/
 vgcore.*
+
+# Claude
+CLAUDE.md
