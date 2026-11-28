@@ -31,9 +31,8 @@ void	init_scene(t_scene *scene)
 */
 void	parse_scene(t_scene *scene, int argc, char **argv)
 {
-	(void)scene;
-	(void)argc;
-	(void)argv;
+	init_scene(scene);
+	check_args(scene, argc, argv);
 }
 
 /*
