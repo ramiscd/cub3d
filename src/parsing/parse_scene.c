@@ -7,10 +7,15 @@
 **  - map.grid -> NULL, map.width / map.height -> 0
 **  - spawn -> x = -1, y = -1, dir = '\0'
 **  - lines -> NULL
+** ft_bzero sets everything to 0 / NULL, then the -1 fields are set.
 */
 void	init_scene(t_scene *scene)
 {
-	(void)scene;
+	ft_bzero(scene, sizeof(t_scene));
+	scene->floor_color = -1;
+	scene->ceiling_color = -1;
+	scene->spawn.x = -1;
+	scene->spawn.y = -1;
 }
 
 /*
@@ -37,6 +42,7 @@ void	parse_scene(t_scene *scene, int argc, char **argv)
 */
 void	parse_error(t_scene *scene, const char *msg)
 {
-	(void)scene;
-	(void)msg;
+	print_error(msg);
+	free_scene(scene);
+	exit(EXIT_FAILURE);
 }
