@@ -9,5 +9,17 @@
 */
 void	free_scene(t_scene *scene)
 {
-	(void)scene;
+	int	i;
+
+	i = 0;
+	while (i < TEX_COUNT)
+	{
+		free(scene->tex_paths[i]);
+		scene->tex_paths[i] = NULL;
+		i++;
+	}
+	free_strs(scene->map.grid);
+	scene->map.grid = NULL;
+	free_strs(scene->lines);
+	scene->lines = NULL;
 }
