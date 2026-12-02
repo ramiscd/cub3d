@@ -34,6 +34,7 @@ void	parse_scene(t_scene *scene, int argc, char **argv)
 	init_scene(scene);
 	check_args(scene, argc, argv);
 	scene->lines = read_file_lines(scene, argv[1]);
+	parse_elements(scene);
 }
 
 /*
