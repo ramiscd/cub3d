@@ -31,10 +31,13 @@ void	init_scene(t_scene *scene)
 */
 void	parse_scene(t_scene *scene, int argc, char **argv)
 {
+	int	map_start;
+
 	init_scene(scene);
 	check_args(scene, argc, argv);
 	scene->lines = read_file_lines(scene, argv[1]);
-	parse_elements(scene);
+	map_start = parse_elements(scene);
+	parse_map(scene, map_start);
 }
 
 /*
