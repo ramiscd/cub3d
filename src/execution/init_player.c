@@ -6,7 +6,13 @@
 */
 void	init_player(t_game *game)
 {
-	(void)game;
+	game->player.pos.x = game->scene.spawn.x + 0.5;
+	game->player.pos.y = game->scene.spawn.y + 0.5;
+	game->player.dir.x = 0;
+	game->player.dir.y = 0;
+	game->player.plane.x = 0;
+	game->player.plane.y = 0;
+	set_player_direction(&game->player, game->scene.spawn.dir);
 }
 
 /*
@@ -18,6 +24,24 @@ void	init_player(t_game *game)
 */
 void	set_player_direction(t_player *player, char dir)
 {
-	(void)player;
-	(void)dir;
+	if (dir == 'N')
+	{
+		player->dir.y = -1;
+		player->plane.x = FOV_PLANE;
+	}
+	if (dir == 'S')
+	{
+		player->dir.y = 1;
+		player->plane.x = -FOV_PLANE;
+	}
+	if (dir == 'E')
+	{
+		player->dir.x = 1;
+		player->plane.y = FOV_PLANE;
+	}
+	if (dir == 'W')
+	{
+		player->dir.x = -1;
+		player->plane.y = -FOV_PLANE;
+	}
 }

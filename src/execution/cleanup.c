@@ -11,7 +11,16 @@
 */
 int	exit_game(t_game *game, int status)
 {
-	(void)game;
+	destroy_images(game);
+	if (game->win)
+		mlx_destroy_window(game->mlx, game->win);
+	if (game->mlx)
+	{
+		mlx_destroy_display(game->mlx);
+		free(game->mlx);
+	}
+	free_scene(&game->scene);
+	exit(status);
 	return (status);
 }
 
@@ -20,8 +29,8 @@ int	exit_game(t_game *game, int status)
 */
 void	exit_error(t_game *game, const char *msg)
 {
-	(void)game;
-	(void)msg;
+	print_error(msg, STDERR_FILENO);
+	exit_game(game, EXIT_FAILURE);
 }
 
 /*
@@ -29,5 +38,15 @@ void	exit_error(t_game *game, const char *msg)
 */
 void	destroy_images(t_game *game)
 {
-	(void)game;
+	int	i;
+
+	if (game->frame.ptr)
+		mlx_destroy_image(game->mlx, game->frame.ptr);
+	i = 0;
+	while (i < TEX_COUNT)
+	{
+		if (game->textures[i].ptr)
+			mlx_destroy_image(game->mlx, game->textures[i].ptr);
+		i++;
+	}
 }
