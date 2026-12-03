@@ -11,7 +11,14 @@
 */
 void	init_game(t_game *game)
 {
-	(void)game;
+	game->mlx = NULL;
+	game->win = NULL;
+	game->frame.ptr = NULL;
+	game->frame.addr = NULL;
+	init_window(game);
+	init_frame(game);
+	init_player(game);
+	load_textures(game);
 }
 
 /*
@@ -20,7 +27,12 @@ void	init_game(t_game *game)
 */
 void	init_window(t_game *game)
 {
-	(void)game;
+	game->mlx = mlx_init();
+	if (!game->mlx)
+		exit_error(game, ERR_MLX_INIT);
+	game->win = mlx_new_window(game->mlx, WIN_WIDTH, WIN_HEIGHT, WIN_TITLE);
+	if (!game->win)
+		exit_error(game, ERR_MLX_WINDOW);
 }
 
 /*
@@ -30,5 +42,9 @@ void	init_window(t_game *game)
 */
 void	init_frame(t_game *game)
 {
-	(void)game;
+	game->frame.ptr = mlx_new_image(game->mlx, WIN_WIDTH, WIN_HEIGHT);
+	if (!game->frame.ptr)
+		exit_error(game, ERR_MLX_IMAGE);
+	game->frame.addr = mlx_get_data_addr(game->frame.ptr,
+			&game->frame.bpp, &game->frame.line_len, &game->frame.endian);
 }
