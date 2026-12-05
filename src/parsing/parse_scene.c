@@ -20,7 +20,6 @@ void	init_scene(t_scene *scene)
 
 /*
 ** Entry point of the parsing. Never returns on error.
-** TODO:
 **  1. init_scene()
 **  2. check_args()             -> argc == 2 and ".cub" extension
 **  3. read_file_lines()        -> scene->lines
@@ -38,6 +37,11 @@ void	parse_scene(t_scene *scene, int argc, char **argv)
 	scene->lines = read_file_lines(scene, argv[1]);
 	map_start = parse_elements(scene);
 	parse_map(scene, map_start);
+	validate_map_chars(scene);
+	find_spawn(scene);
+	validate_map_closed(scene);
+	free_strs(scene->lines);
+	scene->lines = NULL;
 }
 
 /*
