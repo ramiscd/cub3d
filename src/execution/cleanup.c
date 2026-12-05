@@ -29,7 +29,7 @@ int	exit_game(t_game *game, int status)
 */
 void	exit_error(t_game *game, const char *msg)
 {
-	print_error(msg, STDERR_FILENO);
+	print_error(msg);
 	exit_game(game, EXIT_FAILURE);
 }
 
