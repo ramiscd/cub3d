@@ -10,7 +10,7 @@ void	put_pixel(t_img *img, int x, int y, int color)
 {
 	char	*pixel;
 
-	if (x < 0 || x >= img->width || y < 0 || y >= img->height)
+	if (x < 0 || x >= WIN_WIDTH || y < 0 || y >= WIN_HEIGHT)
 		return ;
 	pixel = img->addr + (y * img->line_len
 			+ x * (img->bpp / 8));
@@ -24,7 +24,7 @@ int	get_pixel(t_img *img, int x, int y)
 {
 	char	*pixel;
 
-	if (x < 0 || x >= img->width || y < 0 || y >= img->height)
+	if (x < 0 || x >= WIN_WIDTH || y < 0 || y >= WIN_HEIGHT)
 		return (0);
 	pixel = img->addr + (y * img->line_len
 			+ x * (img->bpp / 8));
