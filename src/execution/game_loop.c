@@ -9,6 +9,8 @@
 */
 int	game_loop(t_game *game)
 {
-	(void)game;
+	render_frame(game);
+	mlx_put_image_to_window(game->mlx, game->win,
+		game->frame.ptr, 0, 0);
 	return (0);
 }

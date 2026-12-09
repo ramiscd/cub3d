@@ -8,10 +8,13 @@
 */
 void	put_pixel(t_img *img, int x, int y, int color)
 {
-	(void)img;
-	(void)x;
-	(void)y;
-	(void)color;
+	char	*pixel;
+
+	if (x < 0 || x >= img->width || y < 0 || y >= img->height)
+		return ;
+	pixel = img->addr + (y * img->line_len
+			+ x * (img->bpp / 8));
+	*(unsigned int *)pixel = color;
 }
 
 /*
@@ -19,8 +22,11 @@ void	put_pixel(t_img *img, int x, int y, int color)
 */
 int	get_pixel(t_img *img, int x, int y)
 {
-	(void)img;
-	(void)x;
-	(void)y;
-	return (0);
+	char	*pixel;
+
+	if (x < 0 || x >= img->width || y < 0 || y >= img->height)
+		return (0);
+	pixel = img->addr + (y * img->line_len
+			+ x * (img->bpp / 8));
+	return (*(unsigned int *)pixel);
 }

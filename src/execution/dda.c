@@ -9,8 +9,24 @@
 */
 void	perform_dda(t_game *game, t_ray *ray)
 {
-	(void)game;
-	(void)ray;
+	char	**grid;
+
+	grid = game->scene.map.grid;
+	while (grid[ray->map_y][ray->map_x] != MAP_WALL)
+	{
+		if (ray->side_dist.x < ray->side_dist.y)
+		{
+			ray->side_dist.x += ray->delta_dist.x;
+			ray->map_x += ray->step_x;
+			ray->side = 0;
+		}
+		else
+		{
+			ray->side_dist.y += ray->delta_dist.y;
+			ray->map_y += ray->step_y;
+			ray->side = 1;
+		}
+	}
 }
 
 /*

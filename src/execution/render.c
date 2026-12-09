@@ -10,7 +10,22 @@
 */
 void	render_frame(t_game *game)
 {
-	(void)game;
+	t_ray	ray;
+	int		x;
+
+	x = 0;
+	draw_background(game);
+	while (x < WIN_WIDTH)
+	{
+		init_ray(game, &ray, x);
+		init_step(game, &ray);
+		perform_dda(game, &ray);
+		compute_wall(game, &ray);
+		draw_column(game, &ray, x);
+		x++;
+	}
+	mlx_put_image_to_window(game->mlx, game->win,
+		game->frame.ptr, 0, 0);
 }
 
 /*
@@ -19,5 +34,28 @@ void	render_frame(t_game *game)
 */
 void	draw_background(t_game *game)
 {
-	(void)game;
+	int	y;
+	int	x;
+
+	y = 0;
+	while (y < WIN_HEIGHT / 2)
+	{
+		x = 0;
+		while (x < WIN_WIDTH)
+		{
+			put_pixel(&game->frame, x, y, game->scene.ceiling_color);
+			x++;
+		}
+		y++;
+	}
+	while (y < WIN_HEIGHT)
+	{
+		x = 0;
+		while (x < WIN_WIDTH)
+		{
+			put_pixel(&game->frame, x, y, game->scene.floor_color);
+			x++;
+		}
+		y++;
+	}
 }
