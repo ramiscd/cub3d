@@ -15,6 +15,8 @@ void	init_game(t_game *game)
 	game->win = NULL;
 	game->frame.ptr = NULL;
 	game->frame.addr = NULL;
+	game->scene.ceiling_color = 0x8AB8F4;
+	game->scene.floor_color = 0xFFFAF0;
 	init_window(game);
 	init_frame(game);
 	init_player(game);
