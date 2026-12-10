@@ -6,14 +6,14 @@
 */
 void	load_textures(t_game *game)
 {
-	game->textures[0] = (t_img){0};
-	game->textures[1] = (t_img){0};
-	game->textures[2] = (t_img){0};
-	game->textures[3] = (t_img){0};
-	load_texture(game, &game->textures[0], game->scene.tex_paths[0]);
-	load_texture(game, &game->textures[1], game->scene.tex_paths[1]);
-	load_texture(game, &game->textures[2], game->scene.tex_paths[2]);
-	load_texture(game, &game->textures[3], game->scene.tex_paths[3]);
+	int	id;
+
+	id = 0;
+	while (id < TEX_COUNT)
+	{
+		load_texture(game, &game->textures[id], game->scene.tex_paths[id]);
+		id++;
+	}
 }
 
 /*
