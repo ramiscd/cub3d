@@ -1,8 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mrosembe <mrosembe@student.42sp.org.br>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/24 18:38:05 by rdamasce          #+#    #+#             */
+/*   Updated: 2026/12/10 18:25:37 by rdamasce         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 /*
-** Draws one complete frame into game->frame.
-** TODO:
+** Draws one complete frame into game->frame (game_loop shows it):
 **  1. draw_background()
 **  2. for each column x in [0, WIN_WIDTH):
 **       init_ray() -> init_step() -> perform_dda() -> compute_wall()
@@ -24,8 +35,6 @@ void	render_frame(t_game *game)
 		draw_column(game, &ray, x);
 		x++;
 	}
-	mlx_put_image_to_window(game->mlx, game->win,
-		game->frame.ptr, 0, 0);
 }
 
 /*

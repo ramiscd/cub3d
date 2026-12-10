@@ -77,14 +77,13 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(MLX):
+	@if [ ! -f $(MLX_DIR)/Makefile ]; then \
+		git submodule update --init $(MLX_DIR); fi
 	$(MAKE) -C $(MLX_DIR)
-
-bonus:
-	@echo "Bonus not implemented yet."
 
 clean:
 	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(MLX_DIR) clean
+	@if [ -f $(MLX_DIR)/Makefile ]; then $(MAKE) -C $(MLX_DIR) clean; fi
 	rm -rf $(OBJ_DIR)
 
 fclean: clean
@@ -93,6 +92,6 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all clean fclean re
 
 -include $(DEPS)

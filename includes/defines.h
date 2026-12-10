@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   defines.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rdamasce <rdamasce@student.42sp.org.br>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/24 18:38:05 by rdamasce          #+#    #+#             */
+/*   Updated: 2026/12/10 18:25:37 by rdamasce         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef DEFINES_H
 # define DEFINES_H
 
@@ -26,6 +38,10 @@
 # define MOVE_SPEED 0.05
 /* Rotation speed in radians per frame. */
 # define ROT_SPEED 0.04
+/* Minimum distance kept between the player and a wall, in map cells. */
+# define WALL_MARGIN 0.2
+/* Lower bound of perp_dist, avoids dividing by ~0 in compute_wall(). */
+# define MIN_PERP_DIST 0.0001
 
 /* ************************************************************************** */
 /*                                MAP SYMBOLS                                 */

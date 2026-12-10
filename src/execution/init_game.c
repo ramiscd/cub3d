@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_game.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mrosembe <mrosembe@student.42sp.org.br>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/24 18:38:05 by rdamasce          #+#    #+#             */
+/*   Updated: 2026/12/10 18:25:37 by rdamasce         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 /*
-** Called once, right after parse_scene().
-** TODO (in this order):
+** Called once, right after parse_scene(). game was zeroed in main, so
+** every pointer starts NULL and exit_game() can run at any point.
 **  1. init_window()   -> mlx_init + mlx_new_window
 **  2. init_frame()    -> off-screen image the size of the window
 **  3. load_textures() -> the 4 wall textures from scene.tex_paths
@@ -11,16 +23,10 @@
 */
 void	init_game(t_game *game)
 {
-	game->mlx = NULL;
-	game->win = NULL;
-	game->frame.ptr = NULL;
-	game->frame.addr = NULL;
-	game->scene.ceiling_color = 0x8AB8F4;
-	game->scene.floor_color = 0xFFFAF0;
 	init_window(game);
 	init_frame(game);
-	init_player(game);
 	load_textures(game);
+	init_player(game);
 }
 
 /*
@@ -40,6 +46,7 @@ void	init_window(t_game *game)
 /*
 ** game->frame.ptr = mlx_new_image(..., WIN_WIDTH, WIN_HEIGHT);
 ** game->frame.addr = mlx_get_data_addr(...);
+** width/height are saved because put_pixel() uses them as bounds.
 ** Every frame is drawn here and then pushed with mlx_put_image_to_window.
 */
 void	init_frame(t_game *game)
@@ -47,6 +54,8 @@ void	init_frame(t_game *game)
 	game->frame.ptr = mlx_new_image(game->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (!game->frame.ptr)
 		exit_error(game, ERR_MLX_IMAGE);
+	game->frame.width = WIN_WIDTH;
+	game->frame.height = WIN_HEIGHT;
 	game->frame.addr = mlx_get_data_addr(game->frame.ptr,
 			&game->frame.bpp, &game->frame.line_len, &game->frame.endian);
 }
