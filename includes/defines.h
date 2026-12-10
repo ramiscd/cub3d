@@ -26,6 +26,8 @@
 # define MOVE_SPEED 0.05
 /* Rotation speed in radians per frame. */
 # define ROT_SPEED 0.04
+/* Minimum distance kept between the player and a wall, in map cells. */
+# define WALL_MARGIN 0.2
 /* Lower bound of perp_dist, avoids dividing by ~0 in compute_wall(). */
 # define MIN_PERP_DIST 0.0001
 
